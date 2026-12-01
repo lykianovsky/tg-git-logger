@@ -57,7 +57,7 @@ Delivery  →  Application  →  Domain  ←  Infrastructure
 - **`src/infrastructure/`** — Adapters: MySQL (SeaORM), Redis, RabbitMQ (lapin), GitHub OAuth, GitHub API (GraphQL +
   REST), Kaiten API.
 - **`src/bootstrap/`** — Wires everything together at startup. `ApplicationSharedDependency` is the DI container.
-- **`src/config/`** — Typed config structs loaded from `.env` via `dotenv`.
+- **`src/config/`** — Typed config structs loaded from `.env.local` via `dotenv`.
 - **`migration/`** — Separate workspace crate for SeaORM migrations; applied automatically on startup.
 
 ### Typical Event Flow
@@ -98,7 +98,7 @@ All five run concurrently as separate Tokio tasks spawned in `bootstrap/mod.rs`.
 
 ## Configuration
 
-Copy `.env.example` to `.env` and fill in values. Key variables:
+Copy `.env.example` to `.env.local` and fill in values. Key variables:
 
 | Group    | Variables                                                                                                                       |
 |----------|---------------------------------------------------------------------------------------------------------------------------------|
@@ -106,9 +106,9 @@ Copy `.env.example` to `.env` and fill in values. Key variables:
 | Telegram | `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, `TELEGRAM_ADMIN_USER_ID`                                                              |
 | MySQL    | `MYSQL_URL`, `MYSQL_USERNAME`, `MYSQL_PASSWORD`, `MYSQL_DATABASE_NAME`, `MYSQL_PORT`                                            |
 | RabbitMQ | `RABBITMQ_URL`, `RABBITMQ_USER`, `RABBITMQ_PASSWORD`, `RABBITMQ_PORT`                                                           |
-| Redis    | `REDIS_URL`, `REDIS_SECRET_KEY`                                                                                                 |
-| GitHub   | `GITHUB_WEBHOOK_SECRET`, `GITHUB_OAUTH_CLIENT_ID`, `GITHUB_OAUTH_CLIENT_SECRET`, `GITHUB_REPOSITORY_OWNER`, `GITHUB_REPOSITORY` |
-| Kaiten   | `KAITEN_BASE`, `KAITEN_API_TOKEN`, `TASK_TRACKER_SPACE_ID`, `TASK_TRACKER_QA_COLUMN_ID`, `TASK_TRACKER_EXTRACT_PATTERN_REGEXP`  |
+| Redis    | `REDIS_URL`                                                                                                                     |
+| GitHub   | `GITHUB_WEBHOOK_SECRET`, `GITHUB_OAUTH_CLIENT_ID`, `GITHUB_OAUTH_CLIENT_SECRET`, `GITHUB_REPOSITORY_OWNER`                        |
+| Kaiten   | `KAITEN_BASE`, `KAITEN_API_TOKEN`, `TASK_TRACKER_EXTRACT_PATTERN_REGEXP`                                                           |
 | Security | `REVERSABLE_CIPHER_SECRET_KEY`                                                                                                  |
 
 ## Code Style

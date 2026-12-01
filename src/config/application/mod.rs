@@ -43,7 +43,6 @@ pub struct ApplicationGithubConfig {
 }
 
 pub struct ApplicationRedisConfig {
-    pub secret: String,
     pub url: String,
 }
 
@@ -63,7 +62,6 @@ pub struct ApplicationMysqlConfig {
 }
 
 pub struct ApplicationTelegramConfig {
-    pub url_base: String,
     pub bot_token: String,
     pub bot_url: String,
     pub chat_id: i64,
@@ -120,14 +118,12 @@ impl ApplicationConfig {
     }
 
     pub fn build_telegram_config() -> ApplicationTelegramConfig {
-        let url_base = ENV.get("TELEGRAM_URL_BASE");
         let bot_token = ENV.get("TELEGRAM_BOT_TOKEN");
         let bot_url = ENV.get("TELEGRAM_BOT_URL");
         let chat_id: i64 = ENV.get("TELEGRAM_CHAT_ID").parse().unwrap();
         let admin_user_id: i64 = ENV.get("TELEGRAM_ADMIN_USER_ID").parse().unwrap();
 
         ApplicationTelegramConfig {
-            url_base,
             bot_token,
             bot_url,
             chat_id,
@@ -167,9 +163,8 @@ impl ApplicationConfig {
 
     pub fn build_redis_config() -> ApplicationRedisConfig {
         let url = ENV.get("REDIS_URL");
-        let secret = ENV.get("REDIS_SECRET_KEY");
 
-        ApplicationRedisConfig { url, secret }
+        ApplicationRedisConfig { url }
     }
 
     pub fn build_github_config() -> ApplicationGithubConfig {
